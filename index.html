@@ -5,33 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ФАБРИКА ЗВЕЗД — Тотализатор премии Учи.ру</title>
 
-    <!-- Резервные шрифты Google Fonts (Oswald для заголовков Oceanic Grotesk Condensed, Manrope для основного текста Factor A) -->
+    <!-- Нативные плотные кириллические шрифты Google Fonts для идеального рендеринга на iOS Safari / Android (Sofia Sans Condensed 800/900 для Oceanic Grotesk Condensed, Onest для Factor A) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-        /* Подключение корпоративных шрифтов из папки ./fonts/ (подхватятся автоматически при наличии файлов на хостинге) */
+        /* Подключение корпоративных шрифтов из папки ./fonts/ с поддержкой woff2, woff, ttf и otf */
         @font-face {
             font-family: 'Oceanic Grotesk Condensed';
-            src: url('./fonts/OceanicGroteskCondensed-Bold.woff2') format('woff2');
-            font-weight: 700;
+            src: local('Oceanic Grotesk Condensed'),
+                 local('OceanicGroteskCondensed-Bold'),
+                 local('OceanicGroteskCondensed-Black'),
+                 url('./fonts/OceanicGroteskCondensed-Bold.woff2') format('woff2'),
+                 url('./fonts/OceanicGroteskCondensed.woff2') format('woff2'),
+                 url('./fonts/OceanicGroteskCondensed.woff') format('woff'),
+                 url('./fonts/OceanicGroteskCondensed.ttf') format('truetype'),
+                 url('./fonts/OceanicGroteskCondensed.otf') format('opentype');
+            font-weight: 700 900;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Factor A';
-            src: url('./fonts/FactorA-Regular.woff2') format('woff2');
+            src: local('Factor A'),
+                 local('FactorA-Regular'),
+                 url('./fonts/FactorA-Regular.woff2') format('woff2'),
+                 url('./fonts/FactorA-Regular.woff') format('woff'),
+                 url('./fonts/FactorA-Regular.ttf') format('truetype'),
+                 url('./fonts/FactorA-Regular.otf') format('opentype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Factor A';
-            src: url('./fonts/FactorA-Bold.woff2') format('woff2');
+            src: local('Factor A Medium'),
+                 local('FactorA-Medium'),
+                 url('./fonts/FactorA-Medium.woff2') format('woff2'),
+                 url('./fonts/FactorA-Medium.woff') format('woff'),
+                 url('./fonts/FactorA-Medium.ttf') format('truetype'),
+                 url('./fonts/FactorA-Medium.otf') format('opentype');
+            font-weight: 500 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Factor A';
+            src: local('Factor A Bold'),
+                 local('FactorA-Bold'),
+                 url('./fonts/FactorA-Bold.woff2') format('woff2'),
+                 url('./fonts/FactorA-Bold.woff') format('woff'),
+                 url('./fonts/FactorA-Bold.ttf') format('truetype'),
+                 url('./fonts/FactorA-Bold.otf') format('opentype');
             font-weight: 700;
             font-style: normal;
             font-display: swap;
@@ -49,18 +78,57 @@
             --color-pink-star: #FF8A86;
         }
 
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
         body {
-            font-family: 'Factor A', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Factor A', 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--color-page-bg);
             color: #1F1B44;
             margin: 0;
             padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             -webkit-tap-highlight-color: transparent;
         }
 
         .font-heading {
-            font-family: 'Oceanic Grotesk Condensed', 'Oswald', sans-serif;
-            letter-spacing: 0.02em;
+            font-family: 'Oceanic Grotesk Condensed', 'Sofia Sans Condensed', sans-serif;
+            font-weight: 900;
+            font-synthesis: none;
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: 0.015em;
+        }
+
+        input, button {
+            font-family: inherit;
+        }
+
+        /* Предотвращение авто-зума iOS Safari при фокусе на поле ввода */
+        input[type="email"] {
+            font-size: 16px;
+        }
+
+        /* Двухстрочный подзаголовок без разрывов посередине строки на мобильных */
+        .hero-subtitle {
+            font-size: clamp(13px, 3.6vw, 17px);
+            line-height: 1.45;
+        }
+
+        /* Оригинальный растровый логотип Учи.ру (38px на мобильных, 46px на десктопе, без обводок и искажений) */
+        .brand-logo-size {
+            height: 38px;
+            max-height: 38px;
+            width: auto;
+            object-fit: contain;
+        }
+        @media (min-width: 640px) {
+            .brand-logo-size {
+                height: 46px;
+                max-height: 46px;
+            }
         }
 
         /* Мягкое мерцание точечных звезд в шапке */
@@ -110,11 +178,11 @@
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#DFD9FF] selection:text-[#362F73]">
 
     <!-- HERO ШАПКА В СТИЛЕ ПРЕМИИ «ФАБРИКА ЗВЕЗД» -->
-    <header class="relative bg-[#362F73] text-white overflow-hidden pt-7 pb-14 sm:pt-10 sm:pb-20 px-4">
+    <header class="relative bg-[#362F73] text-white overflow-hidden pt-6 pb-14 sm:pt-10 sm:pb-20 px-4">
 
-        <!-- Декоративные точечные четырехлучевые звезды с постера премии -->
-        <!-- Левая верхняя лавандовая звезда -->
-        <svg class="star-sparkle hidden sm:block absolute top-8 left-8 md:left-16 w-16 h-16 opacity-90 pointer-events-none" viewBox="0 0 64 64" fill="#ADA4FF">
+        <!-- Декоративные точечные четырехлучевые звезды с постера премии (расположены строго по углам, чтобы никогда не пересекаться с текстом на мобильных) -->
+        <!-- Левая верхняя кораллово-розовая/лавандовая звезда в углу -->
+        <svg class="star-sparkle absolute top-4 left-2.5 sm:top-8 sm:left-8 md:left-16 w-10 h-10 sm:w-16 sm:h-16 opacity-85 pointer-events-none" viewBox="0 0 64 64" fill="#FF8A86">
             <circle cx="32" cy="32" r="3"/><circle cx="32" cy="24" r="2.6"/><circle cx="32" cy="17" r="2.1"/><circle cx="32" cy="11" r="1.6"/><circle cx="32" cy="6" r="1.1"/>
             <circle cx="32" cy="40" r="2.6"/><circle cx="32" cy="47" r="2.1"/><circle cx="32" cy="53" r="1.6"/><circle cx="32" cy="58" r="1.1"/>
             <circle cx="24" cy="32" r="2.6"/><circle cx="17" cy="32" r="2.1"/><circle cx="11" cy="32" r="1.6"/><circle cx="6" cy="32" r="1.1"/>
@@ -123,8 +191,8 @@
             <circle cx="26" cy="38" r="2.1"/><circle cx="21" cy="43" r="1.4"/><circle cx="38" cy="38" r="2.1"/><circle cx="43" cy="43" r="1.4"/>
         </svg>
 
-        <!-- Левая кораллово-розовая звезда -->
-        <svg class="star-sparkle-delayed absolute bottom-12 left-3 sm:left-12 md:left-24 w-14 h-14 sm:w-20 sm:h-20 opacity-90 pointer-events-none" viewBox="0 0 64 64" fill="#FF8A86">
+        <!-- Левая нижняя звезда — скрыта на узких мобильных экранах (< 640px), чтобы не заходить на подзаголовок -->
+        <svg class="star-sparkle-delayed hidden sm:block absolute bottom-12 left-6 md:left-20 w-16 h-16 md:w-20 md:h-20 opacity-90 pointer-events-none" viewBox="0 0 64 64" fill="#ADA4FF">
             <circle cx="32" cy="32" r="3.2"/><circle cx="32" cy="24" r="2.7"/><circle cx="32" cy="17" r="2.2"/><circle cx="32" cy="10" r="1.6"/><circle cx="32" cy="5" r="1.1"/>
             <circle cx="32" cy="40" r="2.7"/><circle cx="32" cy="47" r="2.2"/><circle cx="32" cy="54" r="1.6"/><circle cx="32" cy="59" r="1.1"/>
             <circle cx="24" cy="32" r="2.7"/><circle cx="17" cy="32" r="2.2"/><circle cx="10" cy="32" r="1.6"/><circle cx="5" cy="32" r="1.1"/>
@@ -132,8 +200,8 @@
             <circle cx="26" cy="26" r="2.2"/><circle cx="38" cy="26" r="2.2"/><circle cx="26" cy="38" r="2.2"/><circle cx="38" cy="38" r="2.2"/>
         </svg>
 
-        <!-- Правая верхняя желтая звезда -->
-        <svg class="star-sparkle absolute top-6 right-4 sm:right-14 md:right-24 w-14 h-14 sm:w-16 sm:h-16 opacity-95 pointer-events-none" viewBox="0 0 64 64" fill="#FFCF24">
+        <!-- Правая верхняя желтая звезда в углу -->
+        <svg class="star-sparkle absolute top-4 right-2.5 sm:top-6 sm:right-10 md:right-24 w-10 h-10 sm:w-16 sm:h-16 opacity-95 pointer-events-none" viewBox="0 0 64 64" fill="#FFCF24">
             <circle cx="32" cy="32" r="3"/><circle cx="32" cy="24" r="2.5"/><circle cx="32" cy="17" r="2"/><circle cx="32" cy="11" r="1.5"/>
             <circle cx="32" cy="40" r="2.5"/><circle cx="32" cy="47" r="2"/><circle cx="32" cy="53" r="1.5"/>
             <circle cx="24" cy="32" r="2.5"/><circle cx="17" cy="32" r="2"/><circle cx="11" cy="32" r="1.5"/>
@@ -141,7 +209,7 @@
             <circle cx="26" cy="26" r="2"/><circle cx="38" cy="26" r="2"/><circle cx="26" cy="38" r="2"/><circle cx="38" cy="38" r="2"/>
         </svg>
 
-        <!-- Правая нижняя лавандовая звезда -->
+        <!-- Правая нижняя лавандовая звезда (только на широких экранах) -->
         <svg class="star-sparkle-delayed hidden md:block absolute bottom-10 right-16 w-16 h-16 opacity-85 pointer-events-none" viewBox="0 0 64 64" fill="#ADA4FF">
             <circle cx="32" cy="32" r="3"/><circle cx="32" cy="24" r="2.5"/><circle cx="32" cy="17" r="2"/><circle cx="32" cy="11" r="1.5"/>
             <circle cx="32" cy="40" r="2.5"/><circle cx="32" cy="47" r="2"/><circle cx="32" cy="53" r="1.5"/>
@@ -152,56 +220,49 @@
 
         <div class="max-w-3xl mx-auto text-center relative z-10 flex flex-col items-center">
 
-            <!-- ЛОГОТИП УЧИ.РУ С МАСКОТОМ ГРИШЕЙ (Встроенный векторный SVG) -->
-            <div class="mb-5 sm:mb-6 inline-flex items-center justify-center">
-                <svg class="h-10 sm:h-12 w-auto drop-shadow-sm" viewBox="0 0 310 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Учи.ру">
-                    <!-- Брови Гриши -->
-                    <path d="M153 7C155 4 160 3 163 5" stroke="#DFD9FF" stroke-width="4.5" stroke-linecap="round"/>
-                    <path d="M179 5C182 3 187 4 189 7" stroke="#DFD9FF" stroke-width="4.5" stroke-linecap="round"/>
-                    <!-- Верхняя часть глаз Гриши -->
-                    <path d="M152 22C152 15.5 157 11 163 11C167.5 11 170.5 13.5 171.5 16.5C172.5 13.5 175.5 11 180 11C186 11 191 15.5 191 22H152Z" fill="#FE5C57"/>
-                    <!-- Основная трапеция логотипа -->
-                    <path d="M8 22H302C306.5 22 309.5 26 308 30.5L294 65.5C292.8 68.5 289.8 70.5 286.5 70.5H23.5C20.2 70.5 17.2 68.5 16 65.5L2 30.5C0.5 26 3.5 22 8 22Z" fill="#272159" stroke="#ADA4FF" stroke-opacity="0.35" stroke-width="1.5"/>
-                    <!-- Белки глаз и зрачки -->
-                    <path d="M153 22H190V31H153V22Z" fill="white"/>
-                    <ellipse cx="163" cy="26.5" rx="4.2" ry="5.2" fill="#362F73"/>
-                    <ellipse cx="178" cy="26.5" rx="4.2" ry="5.2" fill="#362F73"/>
-                    <!-- Мордочка Гриши -->
-                    <path d="M150 38C150 32.5 154.5 29 160 29H192C198.5 29 203 34 203 40.5V56C203 61.5 198.5 65 193 65H153C151.3 65 150 63.7 150 62V38Z" fill="#FE5C57"/>
-                    <!-- Ноздри -->
-                    <circle cx="195" cy="28" r="5" fill="#FE5C57"/>
-                    <circle cx="201" cy="33" r="4.5" fill="#FE5C57"/>
-                    <circle cx="195" cy="28" r="2" fill="#362F73"/>
-                    <circle cx="201" cy="33" r="1.8" fill="#362F73"/>
-                    <!-- Улыбка и зубки -->
-                    <path d="M158 43C164 51 178 53 191 50" stroke="white" stroke-width="3" stroke-linecap="round"/>
-                    <polygon points="163,47 167,55 171,49" fill="white"/>
-                    <polygon points="173,50 177,58 182,51" fill="white"/>
-                    <!-- Буквы У Ч И -->
-                    <path d="M22 31H35L43 46L51 31H64L46 63H33L38 54L22 31Z" fill="white"/>
-                    <path d="M68 31H80V42C80 45 82 46.5 86 46.5H93V31H105V63H93V54.5H83C73.5 54.5 68 49.5 68 41.5V31Z" fill="white"/>
-                    <path d="M111 31H122V48L135 31H146V63H135V46L122 63H111V31Z" fill="white"/>
-                    <!-- Буквы Р У -->
-                    <path d="M210 31H232C240.5 31 246 36 246 43.5C246 51 240.5 55.5 232 55.5H222V63H210V31ZM222 47H230C233 47 234.8 45.6 234.8 43.5C234.8 41.4 233 40 230 40H222V47Z" fill="white"/>
-                    <path d="M249 31H262L270 46L278 31H291L272 63H259L264 54L249 31Z" fill="white"/>
-                </svg>
+            <!-- ОРИГИНАЛЬНЫЙ РАСТРОВЫЙ ЛОГОТИП УЧИ.РУ (без кастомных SVG-перерисовок) -->
+            <div class="mb-4 sm:mb-6 inline-flex flex-col items-center justify-center min-h-[38px] sm:min-h-[46px]">
+                <img
+                    id="brand-logo"
+                    src="./logo.png"
+                    alt="Учи.ру"
+                    class="brand-logo-size select-none"
+                />
+                <!-- Компактная заглушка ТОЛЬКО для изолированного окна Предпросмотра, когда локальный logo.png еще не лежит рядом -->
+                <label
+                    id="logoPreviewUploadLabel"
+                    for="logoPreviewFileInput"
+                    class="hidden cursor-pointer rounded-xl border border-dashed border-[#ADA4FF]/80 bg-[#6656F7]/20 hover:bg-[#6656F7]/35 px-3.5 py-2 text-[11px] sm:text-xs text-[#DFD9FF] hover:text-white transition-colors flex items-center gap-2"
+                >
+                    <svg class="w-4 h-4 text-[#FFCF24] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0L8 8m4-4l4 4"/>
+                    </svg>
+                    <span>Загрузить оригинальный логотип для предпросмотра (на GitHub подтянется logo.png)</span>
+                </label>
+                <input
+                    id="logoPreviewFileInput"
+                    type="file"
+                    accept="image/*"
+                    class="hidden"
+                />
             </div>
 
             <!-- ГЛАВНЫЙ ЗАГОЛОВОК «ФАБРИКА ЗВЕЗД» С ЖЕЛТОЙ ЗВЕЗДОЙ НА БУКВЕ Д -->
-            <h1 class="font-heading uppercase font-bold text-white leading-[0.94] tracking-wide select-none">
-                <span class="block text-[3.4rem] sm:text-[5rem] md:text-[6.2rem]">ФАБРИКА</span>
-                <span class="relative inline-block text-[3.4rem] sm:text-[5rem] md:text-[6.2rem] mt-1">
+            <h1 class="font-heading uppercase text-white leading-[0.92] tracking-wide select-none">
+                <span class="block text-[3.5rem] sm:text-[5.2rem] md:text-[6.4rem]">ФАБРИКА</span>
+                <span class="relative inline-block text-[3.5rem] sm:text-[5.2rem] md:text-[6.4rem] mt-0.5">
                     ЗВЕЗД
                     <!-- Наклоненная пятиконечная желтая звезда над буквой Д -->
-                    <svg class="absolute -top-3 -right-5 sm:-top-5 sm:-right-7 w-8 h-8 sm:w-12 sm:h-12 text-[#FFCF24] drop-shadow-md transform rotate-12" viewBox="0 0 48 48" fill="currentColor">
+                    <svg class="absolute -top-3 -right-4 sm:-top-5 sm:-right-7 w-8 h-8 sm:w-12 sm:h-12 text-[#FFCF24] drop-shadow-md transform rotate-12" viewBox="0 0 48 48" fill="currentColor">
                         <path d="M24 2L30.5 15.6L45.5 17.6L34.5 28.1L37.2 43L24 35.8L10.8 43L13.5 28.1L2.5 17.6L17.5 15.6L24 2Z"/>
                     </svg>
                 </span>
             </h1>
 
-            <!-- Подзаголовок -->
-            <p class="mt-5 max-w-xl text-sm sm:text-base md:text-lg text-[#DFD9FF] font-medium leading-relaxed">
-                Тотализатор корпоративной премии • Угадай победителей во всех номинациях
+            <!-- Подзаголовок строго в две отдельные строки (без точки-разделителя и без некрасивых переносов на телефоне) -->
+            <p class="hero-subtitle mt-4 sm:mt-5 max-w-xl text-[#DFD9FF] font-medium text-center px-1">
+                <span class="block">Тотализатор корпоративной премии</span>
+                <span class="block mt-0.5 text-white/95">Угадай победителей во всех номинациях</span>
             </p>
         </div>
 
@@ -292,7 +353,7 @@
             </div>
         </form>
 
-        <!-- ПРАЗДНИЧНЫЙ ЭКРАН ПОДТВЕРЖДЕНИЯ («ВАШ ПРОГНОЗ ПРИНЯТ!») -->
+        <!-- ПРАЗДНИЧНЫЙ ЭКРАН ПОДТВЕРЖДЕНИЯ («ТВОЙ ПРОГНОЗ ПРИНЯТ!») -->
         <section id="successScreen" class="hidden bg-white rounded-[24px] p-6 sm:p-9 shadow-md border border-[#DFD9FF]">
             <div class="text-center">
                 <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#DFD9FF] text-[#6656F7] mb-4 relative">
@@ -305,7 +366,7 @@
                 </div>
 
                 <h2 id="successHeading" class="font-heading uppercase text-3xl sm:text-4xl font-bold text-[#362F73] mb-2">
-                    Ваш прогноз принят!
+                    Твой прогноз принят!
                 </h2>
                 <p id="successSubtext" class="text-sm sm:text-base text-[#5A5482] max-w-md mx-auto">
                     Заявка для почты <span id="savedEmailDisplay" class="font-bold text-[#362F73]"></span> сохранена. Ждем результаты на премии «Фабрика звезд»!
@@ -315,7 +376,7 @@
             <!-- Список выбранных пользователем номинантов -->
             <div class="mt-7 pt-6 border-t border-[#F6F5FF]">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-[#6E6896] mb-4">
-                    Ваш выбор по всем номинациям:
+                    Твой выбор по всем номинациям:
                 </h3>
                 <div id="summaryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
             </div>
@@ -373,13 +434,13 @@
                 nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
             },
             {
-                id: "collab",
+                id: "sang_together",
                 title: "Спелись!",
                 description: "За лучший кроссовер года: проект, который состоялся благодаря идеальному объединению усилий и ресурсов абсолютно разных команд.",
                 nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
             },
             {
-                id: "backstage",
+                id: "backstage_heroes",
                 title: "Герои бэкстейджа",
                 description: "За невидимую, но критически важную работу: умение на лету решать проблемы пользователей и автоматизировать рутину, сохраняя идеальную работу площадки.",
                 nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
@@ -666,21 +727,30 @@
             throw lastError || new Error("Превышено время ожидания ответа сервера");
         }
 
-        // Отображение экрана подтверждения («Ваш прогноз принят!»)
+        // Отображение экрана подтверждения («Твой прогноз принят!»)
         function showConfirmationScreen(voteData, isRepeatView = false) {
             predictionForm.classList.add("hidden");
             progressStickyBar.classList.add("hidden");
             successScreen.classList.remove("hidden");
 
             successHeading.textContent = isRepeatView
-                ? "Ваш прогноз уже принят!"
-                : "Ваш прогноз принят!";
+                ? "Твой прогноз уже принят!"
+                : "Твой прогноз принят!";
 
             savedEmailDisplay.textContent = voteData.email || "";
 
             summaryList.innerHTML = "";
+            const savedMap = (voteData && (voteData.choices || voteData.selections)) || {};
             NOMINATIONS.forEach((nom, idx) => {
-                const chosen = (voteData.selections && (voteData.selections[nom.id] || (nom.id === "collab" && voteData.selections["crossover"]))) || "—";
+                let chosen = savedMap[nom.id];
+                if (!chosen && nom.id === "sang_together") {
+                    chosen = savedMap["crossover"] || savedMap["spelis"] || savedMap["collab"];
+                }
+                if (!chosen && nom.id === "backstage_heroes") {
+                    chosen = savedMap["backstage"];
+                }
+                chosen = chosen || "—";
+
                 const item = document.createElement("div");
                 item.className = "rounded-2xl bg-[#F6F5FF] border border-[#DFD9FF] p-4 flex flex-col justify-between";
                 item.innerHTML = `
@@ -709,17 +779,22 @@
 
             const cleanEmail = emailInput.value.trim().toLowerCase();
 
-            // Совместимость ключей выбора: передаем и "collab", и "crossover", чтобы любой вариант колонки в Code.gs записался без потерь
-            const payloadSelections = {
+            // Полная совместимость ключей номинаций с Code.gs (crossover и backstage)
+            const normalizedChoices = {
                 ...selections,
-                crossover: selections.collab
+                sang_together: selections.sang_together,
+                crossover: selections.sang_together,
+                backstage_heroes: selections.backstage_heroes,
+                backstage: selections.backstage_heroes
             };
 
             const payload = {
                 email: cleanEmail,
-                selections: payloadSelections,
-                timestamp: new Date().toISOString(),
-                deviceId: getDeviceId()
+                choices: normalizedChoices,
+                selections: normalizedChoices,
+                deviceId: getDeviceId(),
+                userAgent: navigator.userAgent || "",
+                timestamp: new Date().toISOString()
             };
 
             submitBtn.disabled = true;
@@ -754,7 +829,7 @@
                 const savedVoteRaw = localStorage.getItem(STORAGE_KEY);
                 if (savedVoteRaw) {
                     const savedVote = JSON.parse(savedVoteRaw);
-                    if (savedVote && savedVote.email && savedVote.selections) {
+                    if (savedVote && savedVote.email && (savedVote.choices || savedVote.selections)) {
                         showConfirmationScreen(savedVote, true);
                     }
                 }
@@ -763,7 +838,79 @@
             }
         }
 
+        // Загрузка строго оригинального растрового логотипа (цепочка fallback на GitHub Pages + загрузка файла для локального Предпросмотра)
+        function setupAuthenticBrandLogo() {
+            const logoImg = document.getElementById("brand-logo");
+            const uploadLabel = document.getElementById("logoPreviewUploadLabel");
+            const fileInput = document.getElementById("logoPreviewFileInput");
+            const SESSION_LOGO_KEY = "uchiru_preview_authentic_logo";
+
+            if (!logoImg || !uploadLabel || !fileInput) return;
+
+            const fallbackPaths = [
+                "./logo.png",
+                "./Логотип_Полная версия.png",
+                "./Логотип_Полная версия_2.png"
+            ];
+            let currentIdx = 0;
+
+            logoImg.onload = function () {
+                logoImg.classList.remove("hidden");
+                uploadLabel.classList.add("hidden");
+            };
+
+            logoImg.onerror = function () {
+                currentIdx++;
+                if (currentIdx < fallbackPaths.length) {
+                    logoImg.src = fallbackPaths[currentIdx];
+                } else {
+                    // Если ни один локальный файл не найден (например, в изолированном Предпросмотре), проверяем sessionStorage
+                    let cachedLogo = null;
+                    try {
+                        cachedLogo = sessionStorage.getItem(SESSION_LOGO_KEY);
+                    } catch (e) {}
+
+                    if (cachedLogo) {
+                        logoImg.onerror = null;
+                        logoImg.src = cachedLogo;
+                        logoImg.classList.remove("hidden");
+                        uploadLabel.classList.add("hidden");
+                    } else {
+                        logoImg.classList.add("hidden");
+                        uploadLabel.classList.remove("hidden");
+                    }
+                }
+            };
+
+            // Перезапускаем проверку на случай, если первая ошибка произошла до навешивания обработчика
+            if (logoImg.complete && logoImg.naturalWidth === 0) {
+                logoImg.onerror();
+            }
+
+            // Ручной выбор оригинального PNG в окне Предпросмотра через FileReader
+            fileInput.addEventListener("change", function (event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function (loadEvent) {
+                    const dataUrl = loadEvent.target && loadEvent.target.result;
+                    if (typeof dataUrl === "string") {
+                        try {
+                            sessionStorage.setItem(SESSION_LOGO_KEY, dataUrl);
+                        } catch (e) {}
+                        logoImg.onerror = null;
+                        logoImg.src = dataUrl;
+                        logoImg.classList.remove("hidden");
+                        uploadLabel.classList.add("hidden");
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
         initApp();
+        setupAuthenticBrandLogo();
     </script>
 </body>
 </html>
