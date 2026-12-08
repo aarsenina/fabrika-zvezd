@@ -111,16 +111,46 @@
 
         /* Адаптивные размеры для широкого кобрендингового логотипа */
         .cobrand-logo {
-            max-width: min(340px, 88vw);
-            height: auto;
-            max-height: 44px;
+            max-width: min(340px, 90%);
+            height: 36px;
+            max-height: 40px;
             object-fit: contain;
             display: block;
             margin: 0 auto 18px;
         }
+        @media (min-width: 640px) {
+            .cobrand-logo {
+                height: 40px;
+            }
+        }
+
+        /* Шапка и прижатый к нижнему краю паттерн с гребнями Гриши */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 72px;
+        }
+        @media (min-width: 640px) {
+            .hero {
+                padding-bottom: 90px;
+            }
+        }
+        .hero-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+            line-height: 0;
+        }
 
         /* Подзаголовок в две строки */
         .hero-subtitle {
+            position: relative;
+            z-index: 3;
             font-size: clamp(13px, 3.6vw, 17px);
             line-height: 1.45;
         }
@@ -180,7 +210,7 @@
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#DFD9FF] selection:text-[#362F73]">
 
     <!-- HERO ШАПКА ПРЕМИИ «ФАБРИКА ЗВЕЗД» -->
-    <header class="relative bg-[#362F73] text-white overflow-hidden pt-7 pb-14 sm:pt-10 sm:pb-20 px-4">
+    <header class="hero bg-[#362F73] text-white pt-7 sm:pt-10 px-4">
 
         <!-- Декоративные точечные звезды по бокам (на мобильных не перекрывают текст) -->
         <svg class="star-sparkle absolute top-4 left-2.5 sm:top-8 sm:left-8 md:left-16 w-9 h-9 sm:w-16 sm:h-16 opacity-85 pointer-events-none" viewBox="0 0 64 64" fill="#FE5C57">
@@ -244,9 +274,14 @@
 
             <!-- Подзаголовок строго в две отдельные строки -->
             <p class="hero-subtitle mt-4 sm:mt-5 max-w-xl text-[#DFD9FF] font-medium text-center px-1">
-        <!-- Фирменный ломаный паттерн гребней Гриши (переход к светлому фону #F6F5FF) -->
-        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
-            <svg class="w-full h-6 sm:h-9 md:h-11 block" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <span class="block">Тотализатор корпоративной премии</span>
+                <span class="block">Угадай победителей во всех номинациях</span>
+            </p>
+        </div>
+
+        <!-- Фирменный ломаный паттерн гребней Гриши (строго по нижнему краю на всю ширину) -->
+        <div class="hero-wave">
+            <svg class="w-full h-full block" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M0,60 L0,42 L75,10 Q86,5 90,18 L102,44 L195,8 Q206,3 210,17 L220,45 L305,16 Q315,12 319,24 L328,46 L430,6 Q442,2 446,16 L456,44 L545,14 Q556,10 560,22 L570,46 L675,7 Q687,2 691,16 L702,44 L795,15 Q806,11 810,23 L820,46 L925,6 Q937,2 941,16 L952,44 L1050,13 Q1061,9 1065,22 L1075,45 L1175,8 Q1187,3 1191,17 L1200,45 L1200,60 Z" fill="#6656F7" opacity="0.55"/>
                 <path d="M0,60 L0,48 L60,20 Q70,15 74,27 L82,50 L170,12 Q181,7 185,20 L194,50 L275,24 Q285,19 289,30 L296,50 L395,11 Q406,6 410,19 L420,50 L505,20 Q515,15 519,27 L527,50 L630,10 Q641,5 645,18 L655,50 L740,22 Q750,17 754,28 L762,50 L865,12 Q876,7 880,20 L890,50 L980,19 Q990,14 994,26 L1002,50 L1105,11 Q1116,6 1120,19 L1130,50 L1200,22 L1200,60 Z" fill="#F6F5FF"/>
             </svg>
