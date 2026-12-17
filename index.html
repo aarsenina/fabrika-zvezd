@@ -397,43 +397,89 @@
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxSLzMoHFkINlG2Ch4mWWbt1lpKtq31EbGZ1UNQtzK_VbLiGUZMUoq_ZIDGQkdvms1f/exec";
         const STORAGE_KEY = "fz_totalizator_v2_state";
 
-        // Замените "Номинант 1" .. "Номинант 6" на реальные названия проектов перед стартом премии
         const NOMINATIONS = [
             {
                 id: "neurohit",
                 title: "Нейрохит года",
                 desc: "За лучший проект или фичу, написанные «в соавторстве» с нейросетями и радикально улучшившие продукт или процессы.",
-                nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
+                nominees: [
+                    "Витрина искусственных сессий",
+                    "ЛК 8-11 via Replit",
+                    "ОКК + Нейротренер ЯКласс",
+                    "Аналитический Ослик",
+                    "Агентная разработка в Учи.ру"
+                ]
             },
             {
-                id: "charts",
+                id: "chart_leader",
                 title: "Лидер чартов",
                 desc: "За стабильный рост и лучшие показатели в рамках стратегии/кластера.",
-                nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
+                nominees: [
+                    "«ТРЕНИРОВОЧНЫЕ НЕДЕЛИ ВПР И ГИА»",
+                    "Олимпиада «Безопасные дороги» - 2026",
+                    "САТУРНЫ УРАЛА",
+                    "Дошкольное направление Учи.ру",
+                    "Первые шаги Учи.ру",
+                    "Онлайн-конференция «Августовка Учи.ру 2026: Эпоха нейросетей: как найти подход к современным ученикам и родителям»",
+                    "Онлайн-школа Лектариум",
+                    "Овербукинг",
+                    "Мини-группы в Тетрике"
+                ]
             },
             {
-                id: "people",
+                id: "peoples_artist",
                 title: "Народный артист",
                 desc: "За умение чутко слышать боли пользователей и играть по их нотам: проект, который решил реальную проблему аудитории, улучшил пользовательский опыт и заслужил искреннюю любовь публики.",
-                nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
+                nominees: [
+                    "Кубок открытий: математика, наука и технологии Учи.ру",
+                    "«Лектариум» в социальных сетях: школьники — медиа-партнеры",
+                    "Самоподбор преподавателя для занятий",
+                    "Мини-апп Учи.ру для родителя В МАКС",
+                    "Поддержка детей-инофонов от EdTech-кластера VK",
+                    "Проект «Независимая диагностика Учи.ру по школьным предметам» для школ Москвы (тренажер ВСОКО и МЦКО)",
+                    "«Школа без слез»: всероссийское родительская конференция Учи.ру в MAX",
+                    "Овербукинг",
+                    "Мини-группы в Тетрике"
+                ]
             },
             {
                 id: "debut",
                 title: "Дебют года",
                 desc: "За абсолютно новый продукт, формат или смелый эксперимент, который мощно ворвался в индустрию и открыл платформу для новых слушателей.",
-                nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
+                nominees: [
+                    "Родительский контроль",
+                    "Подготовка к ОГЭ / ЕГЭ на Учи через GR продвижение",
+                    "Маркетплейс материалов ПкУ",
+                    "Маркетплейс кружков для ребенка",
+                    "Очень странное событие",
+                    "Смелый эксперимент с новой аудиторией молодых педагогов: год, который мы подарили тем, кто только начинает в профессии",
+                    "«СПОРТИКиада»: Святой Источник × Учи.ру",
+                    "Первый I уровень в EdTech-кластере VK: олимпиада ЯКласс",
+                    "Учи.Код",
+                    "MAX: развитие экосистемы цифровых коммуникаций Учи.ру"
+                ]
             },
             {
-                id: "collab",
+                id: "spelis",
                 title: "Спелись!",
                 desc: "За лучший кроссовер года: проект, который состоялся благодаря идеальному объединению усилий и ресурсов абсолютно разных команд.",
-                nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
+                nominees: [
+                    "Новая айдентика Учи.ру",
+                    "Мощное возрождение КПК: как мы пересобрали проект заново и «спелись» с вузами",
+                    "Нейротренер",
+                    "Мини-группы Тетрики: IT-школа и soft skills",
+                    "Марафон по программированию VK x Учи.ру"
+                ]
             },
             {
                 id: "backstage",
                 title: "Герои бэкстейджа",
                 desc: "За невидимую, но критически важную работу: умение на лету решать проблемы пользователей и автоматизировать рутину, сохраняя идеальную работу площадки.",
-                nominees: ["Номинант 1", "Номинант 2", "Номинант 3", "Номинант 4", "Номинант 5", "Номинант 6"]
+                nominees: [
+                    "Автоматизация процесса бронирования командировок Учи и ЯКласс",
+                    "Надежность 6/7",
+                    "Грядка"
+                ]
             }
         ];
 
@@ -477,10 +523,10 @@
         let savedState = {
             email: "",
             deviceId: "",
-            votes: {} // { [nominationId]: "Номинант X" }
+            votes: {} // { [nominationId]: "Название проекта" }
         };
         const closedMap = {};  // { [nominationId]: true }
-        const loadingMap = {}; // { [nominationId]: "Номинант X" }
+        const loadingMap = {}; // { [nominationId]: "Название проекта" }
 
         // DOM-элементы
         const progressCountText = document.getElementById("progressCountText");
@@ -595,7 +641,7 @@
             }
         }
 
-        // Отрисовка всех 6 карточек номинаций (без кнопки «Зафиксировать прогноз»)
+        // Отрисовка всех 6 карточек номинаций
         function renderNominations() {
             nominationsContainer.innerHTML = "";
 
@@ -645,7 +691,7 @@
                         ${escapeHtml(nom.desc)}
                     </p>
 
-                    <div id="grid_${nom.id}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" role="radiogroup" aria-label="${escapeHtml(nom.title)}">
+                    <div id="grid_${nom.id}" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="${escapeHtml(nom.title)}">
                         ${nomineesHtml}
                     </div>
 
@@ -849,7 +895,7 @@
                     syncCardUI(nominationId);
                     updateProgressUI();
                 } else if (status === "duplicate") {
-                    const prevChoice = (result && result.choice) ? String(result.choice) : choice;
+                    const prevChoice = (result && (result.previousChoice || result.choice)) ? String(result.previousChoice || result.choice) : choice;
                     savedState.email = cleanEmail;
                     savedState.votes[nominationId] = prevChoice;
                     persistSavedState();
@@ -879,12 +925,17 @@
 
                 if (!response.ok) return;
                 const data = await response.json();
+                const statusesObj = data && data.statuses;
                 const openStatusObj = (data && data.open) || (data && data.openMap);
 
-                if (data && data.status === "ok" && openStatusObj && typeof openStatusObj === "object") {
+                if (data && data.status === "ok" && (statusesObj || openStatusObj)) {
                     let hasChanges = false;
                     NOMINATIONS.forEach(nom => {
-                        if (openStatusObj[nom.id] === false && !savedState.votes[nom.id]) {
+                        const isClosedFromServer =
+                            (statusesObj && statusesObj[nom.id] === "closed") ||
+                            (openStatusObj && openStatusObj[nom.id] === false);
+
+                        if (isClosedFromServer && !savedState.votes[nom.id]) {
                             closedMap[nom.id] = true;
                             syncCardUI(nom.id);
                             hasChanges = true;
